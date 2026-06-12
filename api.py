@@ -1,30 +1,20 @@
 from fastapi import FastAPI
-from model_ia.model import predict_price, InsuranceIA
 from router import router
-from driver.driver_db import Base, engine
 
-app = FastAPI()
+app = FastAPI(
+    title="Insurance API con FastAPI",
+    description="Prediccion de Insurance con Fast Api",
+    version="1.0.0"
+)
 
 app.include_router(router.router)
 
 @app.get("/")
 def index():
     return {
-        "name": "kagari"
+        # "name": "kagari"
+        "title": "Fastapi insurance api V 1.0",
+        "message": "API Insurance"
         }
-
-@app.post("/insurance_IA")
-def insurance_IA(insuranceIA: InsuranceIA):
-    price = predict_price(insuranceIA)
-
-    return {
-        "sex": insuranceIA.sex,
-        "smoker": insuranceIA.smoker,
-        "region": insuranceIA.region,
-        "age": insuranceIA.age,
-        "bmi": insuranceIA.bmi,
-        "children": insuranceIA.children, 
-        "price": price
-    }
 
 # Base.metadata.create_all(engine)

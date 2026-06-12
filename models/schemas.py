@@ -1,0 +1,9 @@
+from pydantic import BaseModel, Field
+
+class response(BaseModel):
+    sex: float = Field(ge=0, le=1)
+    smoker: float = Field(ge=0, le=1)
+    region: Literal["northeast", "northwest", "southeast", "southwest"]
+    age: float = Field(ge=1, le=150)
+    bmi: float = Field(ge=1)
+    children: float = Field(ge=1)

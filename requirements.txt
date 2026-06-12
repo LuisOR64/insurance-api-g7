@@ -6,3 +6,4 @@ scikit-learn
 sqlalchemy
 python-decouple
 mysqlclient
+psycopg2-binary

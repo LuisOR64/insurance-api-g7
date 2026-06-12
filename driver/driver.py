@@ -34,8 +34,6 @@ def search_insurance(id: int, db: Session):
     return insurance
 
 def insert_insurance(data: InsuranceIA, db: Session):
-
-    # print(data.region)
     price = predict_price(data)
 
     # insurance = Insurance(

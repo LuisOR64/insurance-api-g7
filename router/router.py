@@ -3,11 +3,7 @@ from sqlalchemy.orm import Session
 from models.Insurance import Insurance
 from models.InsuranceIA import InsuranceIA
 from driver.driver import get_db
-from driver.driver import insert_insurance, list_insurance, search_insurance, update_insurance, delete_insurance
-
-# from database import SessionLocal
-# from models import Housing
-# from ml_model import predict_price
+from driver.driver import insert_insurance, list_insurance, search_insurance, update_insurance, delete_insurance, predict_price
 
 # from schemas import (
 #     HousingCreate,
@@ -30,10 +26,23 @@ router = APIRouter(
 #         "precio": price
 #     }
     
+@router.post("/predict")
+def insurance_IA(insuranceIA: InsuranceIA):
+    price = predict_price(insuranceIA)
+
+    return {
+        "sex": insuranceIA.sex,
+        "smoker": insuranceIA.smoker,
+        "region": insuranceIA.region,
+        "age": insuranceIA.age,
+        "bmi": insuranceIA.bmi,
+        "children": insuranceIA.children, 
+        "price": price
+    }
+
 @router.post("/")
 def make_insurance(data: InsuranceIA, db: Session = Depends(get_db)):    
     insurance: Insurance = insert_insurance(data, db)
-
     return insurance
 
 @router.get("/")
