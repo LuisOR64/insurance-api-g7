@@ -1,9 +1,30 @@
 from pydantic import BaseModel, Field
 
-class response(BaseModel):
-    sex: float = Field(ge=0, le=1)
-    smoker: float = Field(ge=0, le=1)
-    region: Literal["northeast", "northwest", "southeast", "southwest"]
-    age: float = Field(ge=1, le=150)
-    bmi: float = Field(ge=1)
-    children: float = Field(ge=1)
+DEFAULT_MESSAGE = {
+    "insert": "Complete, insurence was inserted",
+    "update": "Complete, insurence was updated",
+    "delete": "Complete, insurence was deleted"
+}
+
+class insurancePredict(BaseModel):
+    sex: bool
+    smoker: bool
+    region: str
+    age: int
+    bmi: float
+    children: int
+    price: float
+
+class insuranceResp(BaseModel):
+    id: int
+    sex: bool
+    smoker: bool
+    region: str
+    age: int
+    bmi: float
+    children: int
+    price: float
+
+class insuranceMessegeResp(BaseModel):
+    message: str
+    obj: insuranceResp
